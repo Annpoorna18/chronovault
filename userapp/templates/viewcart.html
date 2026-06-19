@@ -1,0 +1,319 @@
+{% extends 'userbase.html' %}
+{% load static %}
+{% block user %}
+
+<style>
+
+body{
+    background:#faf7f8;
+}
+
+.cart-title{
+    font-size:32px;
+    font-weight:700;
+    color:#4A0E1F;
+    margin-bottom:25px;
+}
+
+.cart-wrapper{
+    background:#ffffff;
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+.cart-table{
+    margin-bottom:0;
+}
+
+.cart-table thead{
+    background:#f8eef1;
+}
+
+.cart-table th{
+    color:#4A0E1F;
+    font-weight:600;
+    border:none;
+    padding:18px;
+    font-size:15px;
+}
+
+.cart-table td{
+    padding:20px 15px;
+    vertical-align:middle;
+    border-color:#f3e4e8;
+}
+
+.watch-img{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:18px;
+    padding:10px;
+    border:1px solid #f1dce3;
+}
+
+.watch-name{
+    font-size:17px;
+    font-weight:600;
+    color:#222;
+}
+
+.category-text{
+    color:#777;
+    font-size:14px;
+}
+
+.qty-box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    background:#f8f3f4;
+    width:140px;
+    padding:10px;
+    border-radius:50px;
+}
+
+.qty-btn{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#ffffff;
+    color:#4A0E1F;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.qty-btn:hover{
+    background:#4A0E1F;
+    color:white;
+}
+
+.price{
+    color:#4A0E1F;
+    font-weight:700;
+    font-size:18px;
+}
+
+.remove-btn{
+    border:none;
+    background:#fff0f3;
+    color:#4A0E1F;
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.remove-btn:hover{
+    background:#4A0E1F;
+    color:white;
+}
+
+.total-section{
+    background:#fdf7f8;
+    border-radius:18px;
+    padding:25px;
+}
+
+.checkout-btn{
+    background:#4A0E1F;
+    color:white;
+    border:none;
+    border-radius:14px;
+    padding:12px 28px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+    display:inline-block;
+}
+
+.checkout-btn:hover{
+    background:#6b1830;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.empty-cart{
+    background:white;
+    border-radius:25px;
+    padding:60px 30px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+.empty-cart img{
+    width:220px;
+    margin-bottom:20px;
+}
+
+.shop-btn{
+    background:#4A0E1F;
+    color:white;
+    padding:12px 24px;
+    border-radius:14px;
+    text-decoration:none;
+    display:inline-block;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+.shop-btn:hover{
+    background:#6b1830;
+    color:white;
+}
+
+</style>
+
+<div class="container-fluid">
+
+    <div class="row mb-4">
+        <div class="col-sm-12">
+            <h2 class="cart-title">My Cart</h2>
+        </div>
+    </div>
+
+    {% if items %}
+
+    <div class="cart-wrapper">
+        <div class="table-responsive">
+            <table class="table cart-table">
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for i in items %}
+                    <tr>
+
+                        <!-- SERIAL -->
+                        <td>{{ forloop.counter }}</td>
+
+                        <!-- PRODUCT -->
+                        <td>
+                            <div class="watch-name">
+                                {{ i.watch.brand }} {{ i.watch.name }}
+                            </div>
+
+                            <div class="category-text">
+                                {{ i.watch.category.name }}
+                            </div>
+                        </td>
+
+                        <!-- IMAGE -->
+                        <td>
+                            {% if i.watch.image %}
+                                <img src="{{ i.watch.image.url }}" class="watch-img">
+                            {% else %}
+                                <img src="{% static 'img/w2.jpeg' %}" class="watch-img">
+                            {% endif %}
+                        </td>
+
+                        <!-- QUANTITY -->
+                        <td>
+                            <div class="qty-box">
+
+                                <a href="{% url 'updateitem' id=i.id operator='-' %}" class="qty-btn">
+                                    -
+                                </a>
+
+                                <span class="fw-bold">
+                                    {{ i.quantity }}
+                                </span>
+
+                                <a href="{% url 'updateitem' id=i.id operator='+' %}" class="qty-btn">
+                                    +
+                                </a>
+
+                            </div>
+                        </td>
+
+                        <!-- PRICE -->
+                        <td>
+                            <span class="price">
+                                ₹ {{ i.watch.price }}
+                            </span>
+                        </td>
+
+                        <!-- REMOVE -->
+                        <td>
+                            <a href="{% url 'removeitem' id=i.id %}"
+                               class="remove-btn d-flex align-items-center justify-content-center">
+                                <i class="ti ti-trash"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="row mt-4">
+        <div class="col-lg-4 ms-auto">
+            <div class="total-section text-center">
+
+                <h5 class="mb-3" style="color:#555;">
+                    Total Amount
+                </h5>
+
+                <h2 class="price mb-4">
+                    ₹ {{ total_price }}
+                </h2>
+
+                <a href="{% url 'checkout' %}" class="checkout-btn">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY CART -->
+    <div class="empty-cart">
+
+        <img src="{% static 'img/empty-cart.png' %}">
+
+        <h3 style="color:#4A0E1F; font-weight:700;">
+            Your Cart is Empty
+        </h3>
+
+        <p class="text-muted">
+            Add your favorite watches to continue shopping.
+        </p>
+
+        <a href="{% url 'index' %}" class="shop-btn">
+            <i class="ti ti-shopping-bag me-1"></i>
+            Continue Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

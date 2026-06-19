@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+
+    /* WATCH CARD */
+    .watch-card{
+        background: linear-gradient(to bottom, #fff, #e2c6ce);
+        border-radius: 15px;
+        transition: 0.3s;
+        height: 350px;
+    }
+
+    .watch-card:hover{
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .watch-title{
+        color: #4A0E1F;
+        font-weight: 600;
+    }
+
+    .price-color{
+        color: #4A0E1F;
+        font-weight: bold;
+    }
+
+</style>
+
+<div class="container my-5">
+
+    <h2 class="fw-bold text-center mb-4" style="color:#800020;">
+        Our Collections
+    </h2>
+
+    <!-- ================= MEN CAROUSEL ================= -->
+    <h3 class="fw-bold mb-3" style="color:#411;">
+        Men's Watches
+    </h3>
+
+    <section class="splide mb-5" aria-label="Men's Watches Carousel">
+
+        <div class="splide__track">
+
+            <ul class="splide__list">
+
+                {% for watch in men %}
+
+                <li class="splide__slide">
+
+                    <a href="{% url 'watch_details' id=watch.id %}"
+                        class="text-decoration-none text-dark">
+
+                        <div class="watch-card p-3 text-center">
+
+                            {% if watch.image %}
+
+                            <img src="{{ watch.image.url }}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% else %}
+
+                            <img src="{% static 'img/w2.jpeg' %}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% endif %}
+
+                            <h5 class="mt-3 watch-title">
+
+                                {{ watch.brand }} {{ watch.name }}
+
+                            </h5>
+
+                            <h6>
+
+                                <del style="color:gray;">
+                                    &#8377; {{ watch.original_price }}
+                                </del>
+
+                                <br>
+
+                                <span class="price-color">
+                                    &#8377;{{ watch.price }}
+                                </span>
+
+                            </h6>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% empty %}
+
+                <li class="splide__slide text-muted">
+                    No watches available.
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WOMEN CAROUSEL ================= -->
+    <h3 class="fw-bold mb-3" style="color:#411;">
+        Women's Watches
+    </h3>
+
+    <section class="splide mb-5" aria-label="Women's Watches Carousel">
+
+        <div class="splide__track">
+
+            <ul class="splide__list">
+
+                {% for watch in women %}
+
+                <li class="splide__slide">
+
+                    <a href="{% url 'watch_details' id=watch.id %}"
+                        class="text-decoration-none text-dark">
+
+                        <div class="watch-card p-3 text-center">
+
+                            {% if watch.image %}
+
+                            <img src="{{ watch.image.url }}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% else %}
+
+                            <img src="{% static 'img/w2.jpeg' %}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% endif %}
+
+                            <h5 class="mt-3 watch-title">
+
+                                {{ watch.brand }} {{ watch.name }}
+
+                            </h5>
+
+                            <h6>
+
+                                <del style="color:gray;">
+                                    &#8377; {{ watch.original_price }}
+                                </del>
+
+                                <br>
+
+                                <span class="price-color">
+                                    &#8377;{{ watch.price }}
+                                </span>
+
+                            </h6>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% empty %}
+
+                <li class="splide__slide text-muted">
+                    No watches available.
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= KIDS CAROUSEL ================= -->
+    <h3 class="fw-bold mb-3" style="color:#411;">
+        Kids' Watches
+    </h3>
+
+    <section class="splide mb-5" aria-label="Kids' Watches Carousel">
+
+        <div class="splide__track">
+
+            <ul class="splide__list">
+
+                {% for watch in kids %}
+
+                <li class="splide__slide">
+
+                    <a href="{% url 'watch_details' id=watch.id %}"
+                        class="text-decoration-none text-dark">
+
+                        <div class="watch-card p-3 text-center">
+
+                            {% if watch.image %}
+
+                            <img src="{{ watch.image.url }}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% else %}
+
+                            <img src="{% static 'img/w2.jpeg' %}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% endif %}
+
+                            <h5 class="mt-3 watch-title">
+
+                                {{ watch.brand }} {{ watch.name }}
+
+                            </h5>
+
+                            <h6>
+
+                                <del style="color:gray;">
+                                    &#8377; {{ watch.original_price }}
+                                </del>
+
+                                <br>
+
+                                <span class="price-color">
+                                    &#8377;{{ watch.price }}
+                                </span>
+
+                            </h6>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% empty %}
+
+                <li class="splide__slide text-muted">
+                    No watches available.
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SMARTWATCH CAROUSEL ================= -->
+    <h3 class="fw-bold mb-3" style="color:#411;">
+        Smart Watches
+    </h3>
+
+    <section class="splide mb-5" aria-label="Smart Watches Carousel">
+
+        <div class="splide__track">
+
+            <ul class="splide__list">
+
+                {% for watch in smart %}
+
+                <li class="splide__slide">
+
+                    <a href="{% url 'watch_details' id=watch.id %}"
+                        class="text-decoration-none text-dark">
+
+                        <div class="watch-card p-3 text-center">
+
+                            {% if watch.image %}
+
+                            <img src="{{ watch.image.url }}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% else %}
+
+                            <img src="{% static 'img/w2.jpeg' %}"
+                                class="img-fluid"
+                                style="height:200px; object-fit:contain;">
+
+                            {% endif %}
+
+                            <h5 class="mt-3 watch-title">
+
+                                {{ watch.brand }} {{ watch.name }}
+
+                            </h5>
+
+                            <h6>
+
+                                <del style="color:gray;">
+                                    &#8377; {{ watch.original_price }}
+                                </del>
+
+                                <br>
+
+                                <span class="price-color">
+                                    &#8377;{{ watch.price }}
+                                </span>
+
+                            </h6>
+
+                        </div>
+
+                    </a>
+
+                </li>
+
+                {% empty %}
+
+                <li class="splide__slide text-muted">
+                    No watches available.
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,364 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoVault</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/splide.min.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" />
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Navbar Toggler */
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Navbar hover */
+        .nav-link:hover {
+            color: #d4b08c !important;
+            transition: 0.3s;
+        }
+
+        /* Footer links */
+        footer a {
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #d4b08c !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid p-0">
+
+        <!-- Marquee -->
+        <div class="bg-dark text-white p-1">
+            <marquee scrollamount="10" onmouseover="this.stop();" onmouseout="this.start();">
+
+                Get 10% Cashback on transactions above ₹999 using Mobikwik UPI. *T&C Apply
+
+            </marquee>
+        </div>
+
+        <!-- Header -->
+        <div class="row bg-light align-items-center py-0 px-2" style="height:70px;">
+
+            <!-- Logo -->
+            <div class="col-lg-4 col-md-12 text-center text-lg-start">
+
+                <img src="{% static 'img/cv.png' %}" style="height:75px; width:200px;">
+
+            </div>
+
+            <!-- Search -->
+            <div class="col-lg-5 col-md-8">
+
+                <form method="GET" action="{% url 'search' %}">
+
+                    <input type="text" class="form-control form-control-sm" name="q" placeholder="Search here..."
+                        required>
+
+                </form>
+
+            </div>
+
+            <!-- Icons -->
+            <div class="col-lg-3 col-md-4 d-flex justify-content-center">
+
+                <!-- Wishlist -->
+                <a href="{% url 'wishlist' %}" class="mx-2" style="color:#4A0E1F;">
+
+                    <i class="fa-solid fa-heart fs-5"></i>
+
+                </a>
+
+                <!-- Cart -->
+                <a href="{% url 'viewcart' %}" class="mx-2" style="color:#4A0E1F;">
+
+                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+
+                </a>
+
+                <!-- User -->
+                <a href="{% url 'userdash' %}" class="mx-2" style="color:#4A0E1F;">
+
+                    <i class="fa-solid fa-user fs-5"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Sticky Navbar ONLY -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color:#4A0E1F;">
+
+            <div class="container">
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <!-- Navbar Links -->
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+
+                    <ul class="navbar-nav align-items-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'index' %}">
+
+                                Home
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'category' %}">
+
+                                Category
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'about' %}">
+
+                                About
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'contact' %}">
+
+                                Contact
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'login' %}">
+
+                                Login
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fs-5 px-3 py-2" href="{% url 'register' %}">
+
+                                Register
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Main Content -->
+        {% block main %}
+        {% endblock %}
+
+        <!-- Footer -->
+        <footer class="text-white pt-5 pb-3" style="background:#000;">
+
+            <div class="container">
+
+                <div class="row">
+
+                    <!-- Locations -->
+                    <div class="col-md-3">
+                        <h5 class="fw-bold mb-3">Our Locations</h5>
+
+                        <ul class="list-unstyled">
+                            <li>India</li>
+                            <li>USA</li>
+                            <li>South Korea</li>
+                            <li>France</li>
+                            <li>Russia</li>
+                            <li>Japan</li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-md-2">
+                        <h5 class="fw-bold mb-3">Quick Links</h5>
+
+                        <ul class="list-unstyled">
+
+                            <li>
+                                <a href="{% url 'index' %}" class="text-white">
+
+                                    Home
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'about' %}" class="text-white">
+
+                                    About
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'contact' %}" class="text-white">
+
+                                    Contact
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'register' %}" class="text-white">
+
+                                    Register
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'login' %}" class="text-white">
+
+                                    Login
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- Collections -->
+                    <div class="col-md-3">
+                        <h5 class="fw-bold mb-3">Collections</h5>
+
+                        <ul class="list-unstyled">
+                            <li>Men's Watches</li>
+                            <li>Women's Watches</li>
+                            <li>Kids' Watches</li>
+                            <li>Leather Watches</li>
+                            <li>Smart Watches</li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="col-md-4">
+                        <h5 class="fw-bold mb-3">Contact Info</h5>
+
+                        <p>
+                            <i class="fas fa-envelope me-2"></i>
+                            singhannpoorna@gmail.com
+                        </p>
+
+                        <p>
+                            <i class="fas fa-phone me-2"></i>
+                            +01 234 567 88
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Bottom -->
+                <div class="text-center mt-4 pt-3" style="border-top:1px solid rgba(255,255,255,0.2);">
+
+                    Created by
+                    <a href="https://www.linkedin.com/" class="text-white fw-bold">
+
+                        Annpoorna Singh
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'js/splide.min.js' %}"></script>
+
+    <!-- Splide -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const sliders = document.querySelectorAll(".splide");
+
+            sliders.forEach((slider) => {
+
+                new Splide(slider, {
+                    type: "loop",
+                    perPage: 4,
+                    autoplay: true,
+                    gap: "1rem",
+
+                    breakpoints: {
+                        992: { perPage: 3 },
+                        768: { perPage: 2 },
+                        480: { perPage: 1 }
+                    }
+
+                }).mount();
+
+            });
+
+        });
+    </script>
+
+    <!-- SweetAlert -->
+    {% if messages %}
+    {% for message in messages %}
+
+    <script>
+        Swal.fire({
+            toast: true,
+            icon: "{{message.tags}}",
+            title: "{{message}}",
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000
+        });
+    </script>
+
+    {% endfor %}
+    {% endif %}
+
+</body>
+
+</html>

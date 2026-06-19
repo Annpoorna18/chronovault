@@ -1,0 +1,348 @@
+```html
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+
+<style>
+
+  body{
+    background:#fff7f9;
+  }
+
+  .page-title{
+    color:#4A0E1F;
+    font-weight:700;
+    margin-bottom:20px;
+  }
+
+  /* CARD */
+
+  .watch-card{
+    border:none;
+    border-radius:20px;
+    background:#fff;
+    box-shadow:0 8px 25px rgba(74,14,31,0.08);
+    overflow:hidden;
+  }
+
+  /* TABLE */
+
+  .watch-table{
+    margin:0;
+    vertical-align:middle;
+  }
+
+  .watch-table thead{
+    background:linear-gradient(90deg,#4A0E1F,#6d1b32);
+  }
+
+  .watch-table thead th{
+    color:#fff;
+    border:none;
+    padding:16px;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+
+  .watch-table tbody tr{
+    transition:0.25s ease;
+  }
+
+  .watch-table tbody tr:hover{
+    background:#fff0f4;
+    transform:scale(1.002);
+  }
+
+  .watch-table tbody td{
+    padding:16px;
+    border-color:#f5d9e2;
+    color:#4a4a4a;
+    font-size:14px;
+    vertical-align:middle;
+  }
+
+  /* IMAGE */
+
+  .watch-img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:14px;
+    border:3px solid #f8dce5;
+    transition:0.3s ease;
+  }
+
+  .watch-img:hover{
+    transform:scale(1.08);
+  }
+
+  /* BADGES */
+
+  .price-badge{
+    background:#ffe3eb;
+    color:#6d1b32;
+    padding:6px 12px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:13px;
+  }
+
+  .stock-badge{
+    background:#fce7ef;
+    color:#4A0E1F;
+    padding:6px 12px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:13px;
+  }
+
+  /* BUTTONS */
+
+  .btn-edit{
+    background:#4A0E1F;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:7px 14px;
+    font-size:13px;
+    font-weight:500;
+    transition:0.3s ease;
+  }
+
+  .btn-edit:hover{
+    background:#2f0a12;
+    color:#fff;
+    transform:translateY(-2px);
+  }
+
+  .btn-delete{
+    background:#ffdbe5;
+    color:#8a1538;
+    border:none;
+    border-radius:10px;
+    padding:7px 14px;
+    font-size:13px;
+    font-weight:500;
+    transition:0.3s ease;
+  }
+
+  .btn-delete:hover{
+    background:#ffcad9;
+    color:#5c0c24;
+    transform:translateY(-2px);
+  }
+
+  /* EMPTY */
+
+  .empty-box{
+    padding:40px;
+    text-align:center;
+    color:#8b5a68;
+    font-weight:500;
+  }
+
+  /* ALERT */
+
+  .alert{
+    border:none;
+    border-radius:12px;
+  }
+
+  /* MOBILE RESPONSIVE */
+
+  @media(max-width:768px){
+
+    .watch-table thead{
+      display:none;
+    }
+
+    .watch-table,
+    .watch-table tbody,
+    .watch-table tr,
+    .watch-table td{
+      display:block;
+      width:100%;
+    }
+
+    .watch-table tr{
+      margin-bottom:18px;
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      padding:10px;
+    }
+
+    .watch-table td{
+      border:none !important;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 12px;
+      font-size:14px;
+    }
+
+    .watch-table td::before{
+      content:attr(data-label);
+      font-weight:600;
+      color:#6d1b32;
+    }
+
+    .watch-img{
+      width:85px;
+      height:85px;
+      border-radius:16px;
+    }
+
+    .action-buttons{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .btn-edit,
+    .btn-delete{
+      width:100%;
+    }
+
+  }
+
+</style>
+
+<div class="row">
+
+  <div class="col-sm-12 mb-3">
+    <h2 class="page-title">
+      Watch Collection
+    </h2>
+  </div>
+
+  <div class="col-sm-12">
+
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">
+          {{ msg }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="card watch-card">
+
+      <div class="table-responsive">
+
+        <table class="table watch-table">
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Original Price</th>
+              <th>Selling Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {% for w in watch %}
+
+            <tr>
+
+              <td data-label="#">
+                {{ forloop.counter }}
+              </td>
+
+              <td data-label="Image">
+
+                {% if w.image %}
+                  <img src="{{ w.image.url }}" class="watch-img">
+                {% else %}
+                  <span class="text-muted">No Image</span>
+                {% endif %}
+
+              </td>
+
+              <td data-label="Name">
+                <strong>{{ w.name }}</strong>
+              </td>
+
+              <td data-label="Brand">
+                {{ w.brand }}
+              </td>
+
+              <td data-label="Category">
+                {{ w.category.name }}
+              </td>
+
+              <td data-label="Original Price">
+                <span class="price-badge">
+                  ₹{{ w.original_price }}
+                </span>
+              </td>
+
+              <td data-label="Selling Price">
+                <span class="price-badge">
+                  ₹{{ w.price }}
+                </span>
+              </td>
+
+              <td data-label="Stock">
+                <span class="stock-badge">
+                  {{ w.stock }}
+                </span>
+              </td>
+
+              <td data-label="Actions">
+
+                <div class="action-buttons d-flex gap-2">
+
+                  <a href="{% url 'editwatch' id=w.id %}"
+                    class="btn btn-edit">
+                    Edit
+                  </a>
+
+                  <a href="{% url 'deletewatch' w.id %}"
+                    onclick="return confirm('Are you sure you want to delete this watch?');"
+                    class="btn btn-delete">
+                    Delete
+                  </a>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+              <td colspan="9">
+                <div class="empty-box">
+                  No watches found.
+                </div>
+              </td>
+            </tr>
+
+            {% endfor %}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+

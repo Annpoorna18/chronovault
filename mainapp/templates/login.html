@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+
+    body{
+        background:#fffafb;
+    }
+
+    /* LOGIN SECTION */
+    .login-section{
+        padding:80px 0;
+    }
+
+    .login-card{
+        background:linear-gradient(to bottom,#ffffff,#fff4f7);
+        border:none;
+        border-radius:25px;
+        padding:45px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        transition:0.3s;
+    }
+
+    .login-card:hover{
+        transform:translateY(-3px);
+    }
+
+    /* HEADING */
+    .login-title{
+        color:#4A0E1F;
+        font-weight:700;
+        font-size:36px;
+    }
+
+    .login-subtitle{
+        color:#7a4b57;
+        font-size:16px;
+    }
+
+    /* INPUTS */
+    .form-control{
+        border:none;
+        border-radius:12px;
+        padding:14px;
+        background:white;
+        box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .form-control:focus{
+        box-shadow:0 0 0 0.2rem rgba(74,14,31,0.15);
+    }
+
+    .form-label{
+        color:#4A0E1F;
+        font-weight:600;
+        margin-bottom:8px;
+    }
+
+    /* BUTTON */
+    .theme-btn{
+        background:#4A0E1F;
+        border:none;
+        color:white;
+        border-radius:12px;
+        padding:12px;
+        width:100%;
+        font-weight:600;
+        transition:0.3s;
+    }
+
+    .theme-btn:hover{
+        background:#2d0712;
+        transform:translateY(-2px);
+    }
+
+    /* EXTRA TEXT */
+    .bottom-text{
+        color:#666;
+    }
+
+    .bottom-text a{
+        color:#4A0E1F;
+        text-decoration:none;
+        font-weight:600;
+    }
+
+</style>
+
+
+<section class="login-section">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-5 col-md-8 col-sm-10 mx-auto">
+
+                <div class="login-card">
+
+                    <!-- HEADING -->
+                    <div class="text-center mb-4">
+
+                        <h2 class="login-title">
+                            Welcome Back
+                        </h2>
+
+                        <p class="login-subtitle">
+                            Login to your ChronoVault account
+                        </p>
+
+                    </div>
+
+                    <!-- FORM -->
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <!-- EMAIL -->
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                name="username"
+                                class="form-control"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                name="password"
+                                class="form-control"
+                                placeholder="Enter your password"
+                                required>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button type="submit"
+                            class="theme-btn">
+
+                            Log In
+
+                        </button>
+
+                    </form>
+
+                    <!-- REGISTER -->
+                    <div class="text-center mt-4">
+
+                        <p class="bottom-text">
+
+                            Don’t have an account?
+
+                            <a href="{% url 'register' %}">
+                                Register Here
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

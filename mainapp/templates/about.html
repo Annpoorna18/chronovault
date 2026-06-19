@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<!-- ABOUT TITLE BUTTON -->
+<div class="row">
+    <div class="col-sm-12 text-center my-5">
+        <button type="button" class="btn aboutbookstore-btn px-3 py-1">
+            <h3 class="m-0">About ChronoVault</h3>
+        </button>
+    </div>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="row align-items-center">
+    <div class="col-sm-6 d-flex align-items-center justify-content-end">
+        <img src="{% static 'img/aboutwatch.jfif' %}" alt="ChronoVault"
+            class="img-fluid" style="max-width: 90%; border-radius: 5px;">
+    </div>
+
+    <div class="col-sm-6">
+        <h4 class="fw-5">Our Story</h4>
+        <hr>
+        <p class="text-muted lh-lg fs-5">
+            Founded in 2025, ChronoVault started as a passion project by watch
+            enthusiasts who believed that a timepiece is more than an accessory—it's
+            a symbol of identity, elegance, and craftsmanship.  
+            Today, ChronoVault has grown into a trusted destination for premium,
+            luxury, and everyday watches.
+        </p>
+
+        <h4 class="fw-5">Our Mission</h4>
+        <hr>
+        <p class="text-muted lh-lg fs-5">
+            Our mission is to bring you the finest collection of watches—curated
+            with precision, style, and durability.  
+            We aim to make luxury accessible while preserving the artistry behind
+            every timepiece.
+        </p>
+
+        <h4 class="fw-5">Why Choose ChronoVault?</h4>
+        <hr>
+        <p class="text-muted fs-5" style="line-height: 2.5;">
+            ✔ Premium & authentic watch collections <br>
+            ✔ Handpicked designs for men, women, and kids <br>
+            ✔ Smart, leather, metal & luxury watch varieties <br>
+            ✔ Affordable pricing with exclusive offers <br>
+            ✔ Secure packaging & fast delivery <br>
+            ✔ Expert guidance to help you find your perfect timepiece
+        </p>
+    </div>
+</div>
+
+<!-- TEAM SECTION -->
+<div class="row mt-5">
+    <div class="col-sm-12">
+        <h1 class="text-center">Meet Our Team</h1>
+    </div>
+</div>
+
+<!-- TEAM CARDS ROW 1 -->
+<div class="row text-center my-3 justify-content-center">
+    <div class="col-sm-6 col-md-5 mb-4">
+        <div class="card team-card border-0 py-4">
+            <img src="{% static 'img/Annpoorna.jpeg' %}" class="card-img-top rounded-circle mx-auto d-block"
+                alt="annu" style="width: 120px; height: 120px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">Annpoorna singh</h5>
+                <p class="card-text">Founder & CEO</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-5 mb-4">
+        <div class="card team-card border-0 py-4">
+            <img src="{% static 'img/asif_sir.jpeg' %}" class="card-img-top rounded-circle mx-auto d-block"
+                alt="asif sir" style="width: 120px; height: 120px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">Mohd. Asif</h5>
+                <p class="card-text">Head of Collections</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TEAM CARDS ROW 2 -->
+<div class="row text-center my-3 justify-content-center">
+    <div class="col-sm-6 col-md-3 mb-4">
+        <div class="card team-card border-0 py-4">
+            <img src="{% static 'img/abhay.jpeg' %}" class="card-img-top rounded-circle mx-auto d-block"
+                alt="abhay" style="width: 120px; height: 120px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">Abhay Singh</h5>
+                <p class="card-text">Design & Branding Lead</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 mb-4">
+        <div class="card team-card border-0 py-4">
+            <img src="{% static 'img/alpana.jpeg' %}" class="card-img-top rounded-circle mx-auto d-block"
+                alt="alpana" style="width: 120px; height: 120px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">Alpana</h5>
+                <p class="card-text">Operations Manager</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3 mb-4">
+        <div class="card team-card border-0 py-4">
+            <img src="{% static 'img/abhay.jpeg' %}" class="card-img-top rounded-circle mx-auto d-block"
+                alt="Pranit Kumar" style="width: 120px; height: 120px; object-fit: cover%;">
+            <div class="card-body">
+                <h5 class="card-title">Pranit Kumar</h5>
+                <p class="card-text">Product Development Lead</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

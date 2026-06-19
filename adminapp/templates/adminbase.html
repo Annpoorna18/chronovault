@@ -1,0 +1,380 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <title>ChronoVault | Admin Dashboard</title>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- GOOGLE FONT -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/fontawesome.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/assets/fonts/material.css' %}">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style.css' %}" id="main-style-link">
+  <link rel="stylesheet" href="{% static 'admin/assets/css/style-preset.css' %}">
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#fff7f9;
+      overflow-x:hidden;
+    }
+
+    .pc-sidebar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:260px;
+      height:100vh;
+      background:linear-gradient(180deg,#4A0E1F,#6d1b32);
+      transition:0.3s ease;
+      z-index:1000;
+      overflow-y:auto;
+      box-shadow:4px 0 18px rgba(0,0,0,0.08);
+    }
+
+    .pc-sidebar.collapsed{
+      width:70px;
+    }
+
+    .pc-sidebar.collapsed .pc-mtext,
+    .pc-sidebar.collapsed .pc-caption,
+    .pc-sidebar.collapsed .pc-arrow{
+      display:none;
+    }
+
+    .pc-sidebar.collapsed .pc-link{
+      justify-content:center;
+    }
+
+    .pc-sidebar.collapsed .pc-submenu{
+      display:none !important;
+    }
+
+    .b-brand{
+      color:#fff !important;
+      font-size:22px;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:20px;
+      text-decoration:none;
+    }
+
+    .pc-navbar{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .pc-item{
+      width:100%;
+    }
+
+    .pc-link{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#ffe6ec !important;
+      text-decoration:none;
+      padding:12px 18px;
+      margin:6px 10px;
+      border-radius:12px;
+      transition:0.25s ease;
+    }
+
+    .pc-link:hover{
+      background:rgba(255,255,255,0.12);
+      transform:translateX(4px);
+      color:#fff !important;
+    }
+
+    .pc-micon{
+      font-size:20px;
+      min-width:25px;
+    }
+
+    .pc-caption{
+      padding:15px 18px 5px;
+    }
+
+    .pc-caption label{
+      color:#ffd1dc;
+      font-size:11px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .pc-submenu{
+      list-style:none;
+      padding-left:20px;
+      display:none;
+    }
+
+    .pc-item.pc-hasmenu.active .pc-submenu{
+      display:block;
+    }
+
+    .pc-arrow{
+      margin-left:auto;
+    }
+
+    .pc-header{
+      position:fixed;
+      top:0;
+      left:260px;
+      right:0;
+      height:70px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 25px;
+      box-shadow:0 2px 15px rgba(0,0,0,0.05);
+      border-bottom:1px solid #f3dce3;
+      transition:0.3s ease;
+      z-index:999;
+    }
+
+    .pc-header.expanded{
+      left:80px;
+    }
+
+    .pc-container{
+      margin-left:260px;
+      margin-top:70px;
+      padding:25px;
+      transition:0.3s ease;
+    }
+
+    .pc-container.expanded{
+      margin-left:80px;
+    }
+
+    .menu-toggle{
+      font-size:26px;
+      cursor:pointer;
+      color:#4A0E1F;
+    }
+
+    @media(max-width:992px){
+      .pc-sidebar{
+        left:-260px;
+      }
+
+      .pc-sidebar.mobile-open{
+        left:0;
+      }
+
+      .pc-header{
+        left:0;
+      }
+
+      .pc-container{
+        margin-left:0;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="pc-sidebar" id="sidebar">
+
+    <div class="m-header">
+      <a href="{% url 'index' %}" class="b-brand">
+        <i class="fas fa-clock"></i>
+        ChronoVault
+      </a>
+    </div>
+
+    <div class="navbar-content">
+      <ul class="pc-navbar">
+
+        <li class="pc-item">
+          <a href="{% url 'admindash' %}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
+            <span class="pc-mtext">Dashboard</span>
+          </a>
+        </li>
+
+        <li class="pc-item pc-caption">
+          <label>Manage</label>
+        </li>
+
+        <li class="pc-item pc-hasmenu">
+          <a href="javascript:void(0);" class="pc-link submenu-toggle">
+            <span class="pc-micon"><i class="ti ti-category"></i></span>
+            <span class="pc-mtext">Categories</span>
+            <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
+          </a>
+
+          <ul class="pc-submenu">
+            <li class="pc-item"><a class="pc-link" href="{% url 'addcat' %}">Add Category</a></li>
+            <li class="pc-item"><a class="pc-link" href="{% url 'viewcat' %}">View Categories</a></li>
+          </ul>
+        </li>
+
+        <li class="pc-item pc-hasmenu">
+          <a href="javascript:void(0);" class="pc-link submenu-toggle">
+            <span class="pc-micon"><i class="ti ti-watch"></i></span>
+            <span class="pc-mtext">Watches</span>
+            <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
+          </a>
+
+          <ul class="pc-submenu">
+            <li class="pc-item"><a class="pc-link" href="{% url 'addwatch' %}">Add Watch</a></li>
+            <li class="pc-item"><a class="pc-link" href="{% url 'viewwatch' %}">View Watch</a></li>
+          </ul>
+        </li>
+
+        <li class="pc-item">
+          <a href="{% url 'viewenqs' %}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-mail"></i></span>
+            <span class="pc-mtext">Enquiries</span>
+          </a>
+        </li>
+
+        <li class="pc-item pc-caption">
+          <label>Actions</label>
+        </li>
+
+        <li class="pc-item">
+          <a href="{% url 'changepassword' %}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-lock"></i></span>
+            <span class="pc-mtext">Change Password</span>
+          </a>
+        </li>
+
+        <li class="pc-item">
+          <a href="{% url 'adminlogout' %}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-power"></i></span>
+            <span class="pc-mtext">Logout</span>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </nav>
+
+  <!-- HEADER -->
+  <header class="pc-header" id="header">
+
+    <div>
+      <i class="ti ti-menu-2 menu-toggle" id="menu-toggle"></i>
+    </div>
+
+    <div style="font-weight:600;color:#4A0E1F;">
+      ChronoVault Admin
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="pc-container" id="main-content">
+    {% block admin %}
+    {% endblock %}
+  </div>
+
+  <!-- SweetAlert Messages -->
+  {% if messages %}
+    {% for message in messages %}
+    <script>
+      Swal.fire({
+        toast: true,
+        icon: "{{ message.tags }}",
+        title: "{{ message }}",
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+      });
+    </script>
+    {% endfor %}
+  {% endif %}
+
+  <!-- JS -->
+  <script>
+  const menuToggle = document.getElementById("menu-toggle");
+  const sidebar = document.getElementById("sidebar");
+  const header = document.getElementById("header");
+  const mainContent = document.getElementById("main-content");
+
+  // Toggle sidebar
+  menuToggle.addEventListener("click", function () {
+    if (window.innerWidth <= 992) {
+      sidebar.classList.toggle("mobile-open");
+    } else {
+      sidebar.classList.toggle("collapsed");
+      header.classList.toggle("expanded");
+      mainContent.classList.toggle("expanded");
+
+      // Close all submenus when sidebar collapses
+      if (sidebar.classList.contains("collapsed")) {
+        document.querySelectorAll(".pc-hasmenu").forEach(item => {
+          item.classList.remove("active");
+        });
+      }
+    }
+  });
+
+  // Submenu toggle
+  const submenuToggle = document.querySelectorAll(".submenu-toggle");
+
+  submenuToggle.forEach(menu => {
+    menu.addEventListener("click", function () {
+      // Prevent opening submenu when sidebar collapsed
+      if (sidebar.classList.contains("collapsed")) {
+        return;
+      }
+
+      // Close other open menus
+      document.querySelectorAll(".pc-hasmenu").forEach(item => {
+        if (item !== this.parentElement) {
+          item.classList.remove("active");
+        }
+      });
+
+      // Toggle current menu
+      this.parentElement.classList.toggle("active");
+    });
+  });
+
+  // Auto close sidebar on mobile when clicking outside
+  document.addEventListener("click", function (e) {
+    if (
+      window.innerWidth <= 992 &&
+      !sidebar.contains(e.target) &&
+      !menuToggle.contains(e.target)
+    ) {
+      sidebar.classList.remove("mobile-open");
+    }
+  });
+</script>
+
+</body>
+</html>

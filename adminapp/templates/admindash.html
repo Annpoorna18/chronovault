@@ -1,0 +1,129 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+
+<style>
+.dashboard-wrapper{
+    padding:30px;
+}
+
+.dash-title{
+    font-size:30px;
+    font-weight:800;
+    color:#6b1e2f;
+    margin-bottom:8px;
+}
+
+.dash-subtitle{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.dash-card{
+    background: linear-gradient(145deg, #ffffff, #fff2f6);
+    border: none;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+}
+
+.dash-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(107,30,47,0.15);
+}
+
+.dash-card h4{
+    color:#6b1e2f;
+    font-weight:700;
+}
+
+.dash-card p{
+    color:#666;
+}
+
+.stat-box{
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    border-left: 5px solid #6b1e2f;
+}
+
+.stat-box:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(107,30,47,0.12);
+}
+
+.stat-number{
+    font-size:28px;
+    font-weight:800;
+    color:#6b1e2f;
+}
+
+.stat-label{
+    font-size:13px;
+    color:#777;
+    letter-spacing:0.5px;
+}
+</style>
+
+<div class="dashboard-wrapper">
+
+    <!-- TITLE -->
+    <div class="dash-title">
+        Admin Dashboard
+    </div>
+
+    <div class="dash-subtitle">
+        Welcome back 👋 Manage your store with elegance and control.
+    </div>
+
+    <!-- WELCOME CARD -->
+    <div class="dash-card mb-4">
+        <h4>ChronoVault Control Panel</h4>
+        <p>
+            Track your watches, categories, stock, and brands from one place.
+        </p>
+    </div>
+
+    <!-- STATS -->
+    <div class="row">
+
+        <!-- Total Watches -->
+        <div class="col-md-3 mb-3">
+            <div class="stat-box">
+                <div class="stat-number">{{ total_watches }}</div>
+                <div class="stat-label">Total Watches</div>
+            </div>
+        </div>
+
+        <!-- Total Categories -->
+        <div class="col-md-3 mb-3">
+            <div class="stat-box">
+                <div class="stat-number">{{ total_categories }}</div>
+                <div class="stat-label">Total Categories</div>
+            </div>
+        </div>
+
+        <!-- Total Stock -->
+        <div class="col-md-3 mb-3">
+            <div class="stat-box">
+                <div class="stat-number">{{ total_stock }}</div>
+                <div class="stat-label">Total Stock</div>
+            </div>
+        </div>
+
+        <!-- Total Brands -->
+        <div class="col-md-3 mb-3">
+            <div class="stat-box">
+                <div class="stat-number">{{ total_brands }}</div>
+                <div class="stat-label">Total Brands</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1 @@
+web: gunicorn chronovault.wsgi:application

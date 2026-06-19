@@ -1,0 +1,234 @@
+{% extends 'userbase.html' %}
+{% load static %}
+{% block user %}
+
+<style>
+
+    body{
+        background:#fff8fa;
+    }
+
+    .profile-wrapper{
+        padding:20px;
+    }
+
+    .profile-title{
+        color:#4A0E1F;
+        font-weight:700;
+        margin-bottom:25px;
+    }
+
+    /* MAIN CARD */
+    .profile-card{
+        background:white;
+        border:none;
+        border-radius:25px;
+        overflow:hidden;
+        box-shadow:0 10px 30px rgba(74,14,31,0.08);
+    }
+
+    /* TOP SECTION */
+    .profile-top{
+        background:linear-gradient(135deg,#4A0E1F,#7a1f39);
+        padding:40px 20px 30px;
+        text-align:center;
+    }
+
+    .profile-top h3{
+        color:white;
+        font-weight:700;
+        margin-top:15px;
+    }
+
+    .profile-top p{
+        color:#f8dce4;
+        margin-bottom:0;
+    }
+
+    /* PROFILE IMAGE */
+    .profile-img{
+        width:130px;
+        height:130px;
+        border-radius:50%;
+        object-fit:cover;
+        border:5px solid rgba(255,255,255,0.9);
+        background:white;
+        box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    /* INFO SECTION */
+    .profile-body{
+        padding:35px 30px;
+    }
+
+    .info-card{
+        background:#fff5f7;
+        border-radius:16px;
+        padding:16px 18px;
+        margin-bottom:18px;
+        transition:0.3s;
+    }
+
+    .info-card:hover{
+        transform:translateY(-2px);
+        background:#fff0f4;
+    }
+
+    .info-label{
+        font-size:13px;
+        color:#777;
+        margin-bottom:5px;
+    }
+
+    .info-text{
+        color:#4A0E1F;
+        font-weight:600;
+        font-size:15px;
+        word-break:break-word;
+    }
+
+    /* BUTTON */
+    .edit-btn{
+        background:#4A0E1F;
+        color:white;
+        border:none;
+        border-radius:14px;
+        padding:12px 28px;
+        font-weight:600;
+        transition:0.3s;
+    }
+
+    .edit-btn:hover{
+        background:#6d1b32;
+        color:white;
+        transform:translateY(-2px);
+    }
+
+</style>
+
+<div class="container-fluid profile-wrapper">
+
+    <div class="row">
+
+        <div class="col-sm-12">
+
+            <h2 class="profile-title">
+
+                My Profile
+
+            </h2>
+
+        </div>
+
+        <div class="col-lg-5 col-md-8 mx-auto">
+
+            <div class="profile-card">
+
+                <!-- TOP SECTION -->
+                <div class="profile-top">
+
+                    {% if user.picture %}
+
+                    <img src="{{ user.picture.url }}"
+                        alt="Profile"
+                        class="profile-img">
+
+                    {% else %}
+
+                    <img src="{% static 'img/default_profile.png' %}"
+                        alt="Profile"
+                        class="profile-img">
+
+                    {% endif %}
+
+                    <h3>
+
+                        {{ user.name }}
+
+                    </h3>
+
+                    <p>
+
+                        ChronoVault User
+
+                    </p>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="profile-body">
+
+                    <!-- EMAIL -->
+                    <div class="info-card">
+
+                        <div class="info-label">
+
+                            Email Address
+
+                        </div>
+
+                        <div class="info-text">
+
+                            {{ user.email }}
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTACT -->
+                    <div class="info-card">
+
+                        <div class="info-label">
+
+                            Contact Number
+
+                        </div>
+
+                        <div class="info-text">
+
+                            {{ user.contactno }}
+
+                        </div>
+
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div class="info-card">
+
+                        <div class="info-label">
+
+                            Address
+
+                        </div>
+
+                        <div class="info-text">
+
+                            {{ user.address }}
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="text-center mt-4">
+
+                        <a href="{% url 'editprofile' %}"
+                            class="btn edit-btn">
+
+                            Edit Profile
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

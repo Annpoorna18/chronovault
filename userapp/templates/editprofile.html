@@ -1,0 +1,233 @@
+{% extends 'userbase.html' %}
+{% load static %}
+{% block user %}
+
+<style>
+
+    .edit-profile-wrapper{
+        padding:20px;
+    }
+
+    .edit-profile-card{
+        background:#ffffff;
+        border:none;
+        border-radius:25px;
+        padding:35px;
+        box-shadow:0 8px 30px rgba(74,14,31,0.08);
+    }
+
+    .edit-heading{
+        color:#4A0E1F;
+        font-weight:700;
+        text-align:center;
+        margin-bottom:8px;
+    }
+
+    .edit-subtext{
+        text-align:center;
+        color:#888;
+        margin-bottom:30px;
+    }
+
+    .profile-preview{
+        text-align:center;
+        margin-bottom:30px;
+    }
+
+    .profile-preview img{
+        width:130px;
+        height:130px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid #f3d9df;
+        box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .custom-label{
+        color:#4A0E1F;
+        font-weight:600;
+        margin-bottom:8px;
+    }
+
+    .custom-input,
+    .custom-textarea{
+        border:none;
+        background:#fff5f7;
+        border-radius:14px;
+        padding:14px;
+        transition:0.3s;
+    }
+
+    .custom-input:focus,
+    .custom-textarea:focus{
+        background:#fff;
+        border:1px solid #4A0E1F;
+        box-shadow:none;
+    }
+
+    .custom-textarea{
+        resize:none;
+        height:120px;
+    }
+
+    .save-btn{
+        background:#4A0E1F;
+        color:white;
+        border:none;
+        padding:12px 30px;
+        border-radius:14px;
+        font-weight:600;
+        transition:0.3s;
+    }
+
+    .save-btn:hover{
+        background:#6b1830;
+        transform:translateY(-2px);
+    }
+
+    .email-note{
+        color:#999;
+        font-size:13px;
+    }
+
+</style>
+
+<div class="container-fluid edit-profile-wrapper">
+
+    <div class="row">
+
+        <div class="col-lg-8 mx-auto">
+
+            <div class="edit-profile-card">
+
+                <h2 class="edit-heading">
+                    Edit Profile
+                </h2>
+
+                <p class="edit-subtext">
+                    Update your personal details here.
+                </p>
+
+                <!-- PROFILE IMAGE -->
+                <div class="profile-preview">
+
+                    {% if user.picture %}
+
+                        <img src="{{ user.picture.url }}" alt="Profile">
+
+                    {% else %}
+
+                        <img src="{% static 'img/default_profile.png' %}" alt="Profile">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- FORM -->
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- NAME -->
+                    <div class="mb-4">
+
+                        <label for="n" class="custom-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                            name="name"
+                            value="{{user.name}}"
+                            class="form-control custom-input"
+                            id="n">
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-4">
+
+                        <label for="em" class="custom-label">
+
+                            Email Address
+
+                            <span class="email-note">
+                                (Cannot be changed)
+                            </span>
+
+                        </label>
+
+                        <input type="email"
+                            name="email"
+                            value="{{user.email}}"
+                            class="form-control custom-input"
+                            id="em"
+                            disabled>
+
+                    </div>
+
+                    <!-- CONTACT -->
+                    <div class="mb-4">
+
+                        <label for="cn" class="custom-label">
+                            Contact Number
+                        </label>
+
+                        <input type="number"
+                            name="contactno"
+                            value="{{user.contactno}}"
+                            class="form-control custom-input"
+                            id="cn">
+
+                    </div>
+
+                    <!-- PROFILE PIC -->
+                    <div class="mb-4">
+
+                        <label for="pic" class="custom-label">
+                            Upload Profile Picture
+                        </label>
+
+                        <input type="file"
+                            name="profile"
+                            class="form-control custom-input"
+                            id="pic">
+
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div class="mb-4">
+
+                        <label for="add" class="custom-label">
+                            Address
+                        </label>
+
+                        <textarea name="address"
+                            id="add"
+                            class="form-control custom-textarea">{{user.address}}</textarea>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="text-center mt-4">
+
+                        <button type="submit" class="save-btn">
+
+                            <i class="ti ti-device-floppy me-1"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

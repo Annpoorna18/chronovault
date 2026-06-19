@@ -1,0 +1,495 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+<style>
+    .shop-btn {
+        display: block;
+        width: 100%;
+        background-color: #3a0b19;
+        padding: 18px 0;
+        color: white;
+        text-decoration: underline;
+        font-weight: 600;
+        font-size: 20px;
+        text-align: center;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .card-custom div {
+        overflow: hidden;
+    }
+
+    .card-custom div img {
+        transition: all 0.3s ease;
+    }
+
+    .card-custom:hover img {
+        transform: scale(1.04);
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .watch-card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        background-color: #fff;
+    }
+
+    .watch-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .watch-title {
+        font-weight: 600;
+        font-size: 18px;
+        color: #3a0b19;
+        margin-top: 8px;
+    }
+
+    .why-card {
+        border-radius: 14px;
+        background: #ece4e4;
+        transition: 0.3s ease;
+    }
+
+    .why-icon {
+        font-size: 42px;
+        color: #4A0E1F;
+        /* dark burgundy */
+    }
+
+    .why-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(74, 14, 31, 0.3);
+    }
+
+    .why-card:hover .why-icon {
+        color: #3a0b19;
+    }
+
+    .offer-box {
+        background: #e6d4dd;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .offer-text-box {
+        padding-left: 60px;
+        /* space from left */
+        padding-right: 40px;
+    }
+
+    .offer-title-clean {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #4A0E1F;
+    }
+
+    .offer-title-clean span {
+        font-size: 68px;
+        color: #3a0b19;
+    }
+
+    .offer-text-clean {
+        font-size: 17px;
+        color: #555;
+    }
+
+    .offer-btn-clean {
+        background: #4A0E1F;
+        color: #fff;
+        padding: 12px 32px;
+        border-radius: 25px;
+        font-weight: 600;
+    }
+
+    .offer-btn-clean:hover {
+        background: #3a0b19;
+    }
+
+    .offer-img-clean {
+        max-height: 300px;
+        object-fit: contain;
+        transition: 0.3s ease;
+    }
+
+    .offer-box:hover .offer-img-clean {
+        transform: scale(1.03);
+    }
+
+    .subscribe-box {
+        background: #f3e0e9;
+        border-radius: 18px;
+        padding: 35px 40px;
+    }
+
+    .subscribe-title {
+        font-weight: 700;
+        color: #4A0E1F;
+    }
+
+    .subscribe-desc {
+        color: #666;
+        font-size: 15px;
+    }
+
+    .subscribe-form {
+        gap: 10px;
+    }
+
+    .subscribe-input {
+        border-radius: 30px;
+        padding: 12px 18px;
+        border: 1px solid #ccc;
+    }
+
+    .subscribe-input:focus {
+        border-color: #4A0E1F;
+        box-shadow: none;
+    }
+
+    .subscribe-btn {
+        background: #4A0E1F;
+        color: white;
+        padding: 12px 26px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .subscribe-btn:hover {
+        background: #3a0b19;
+    }
+</style>
+
+<!-- VIDEO SECTION -->
+<div class="row my-4">
+    <div class="col-sm-12">
+        <video src="{% static 'img/w1.mp4' %}" playsinline autoplay muted loop
+            style="width: 100%; border-radius: 10px;">
+        </video>
+    </div>
+</div>
+
+<!-- HEADING SECTION -->
+<div class="row my-4">
+    <div class="col-sm-12 text-center">
+        <h2 class="fw-bold" style="margin-bottom: 10px; color:#3a0b19;">
+            TIME THAT DEFINES YOUR MOMENTS
+        </h2>
+        <p style="font-weight: 500; font-size: 15px; margin: 0;">
+            Discover luxury, elegance, and precision in every watch.
+        </p>
+    </div>
+</div>
+
+
+<!-- CARDS SECTION -->
+<div class="row text-center my-4 justify-content-center">
+
+    <!-- For Her -->
+    <div class="col-sm-6 mb-4">
+        <div class="card border-0 p-0 card-custom">
+            <div>
+                <img src="{% static 'img/w3.jpg' %}" alt="For Her"
+                    style="width: 100%; height: 500px; object-fit: cover;">
+            </div>
+
+            <a href="{% url 'category' %}" class="shop-btn">
+                Shop For Her
+            </a>
+        </div>
+    </div>
+
+    <!-- For Him -->
+    <div class="col-sm-6 mb-4">
+        <div class="card border-0 p-0 card-custom">
+            <div>
+                <img src="{% static 'img/w4.jpg' %}" alt="For Him"
+                    style="width: 100%; height: 500px; object-fit: cover;">
+            </div>
+
+            <a href="{% url 'category' %}" class="shop-btn">
+                Shop For Him
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- HEADING SECTION -->
+<div class="row my-4">
+    <div class="col-sm-12 text-center">
+        <h2 class="fw-bold" style="margin-bottom: 10px; color:#3a0b19;">
+            MOST LOVED WATCHES
+        </h2>
+    </div>
+</div>
+
+<!-- WATCH CARD STYLE -->
+<style>
+
+    .watch-card{
+        background: linear-gradient(to bottom, #fff, #dac7cc);
+        border-radius: 15px;
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .watch-card:hover{
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .watch-title{
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 15px;
+        color: #4A0E1F;
+    }
+
+    .theme-btn{
+        background-color: #4A0E1F;
+        border: none;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .theme-btn:hover{
+        background-color: #2e0813;
+        color: white;
+    }
+
+</style>
+
+
+<!-- SPLIDE CAROUSEL FOR WATCHES -->
+<div class="row mt-4">
+
+    <div class="col-sm-12">
+
+        <section class="splide" aria-label="Watch Collection">
+
+            <div class="splide__track">
+
+                <ul class="splide__list">
+
+                    {% for w in watches %}
+
+                    <li class="splide__slide">
+
+                        <a href="{% url 'watch_details' id=w.id %}"
+                            class="text-decoration-none text-dark">
+
+                            <div class="watch-card p-3 text-center">
+
+                                <!-- Watch Image -->
+                                {% if w.image %}
+
+                                <img src="{{ w.image.url }}"
+                                    class="img-fluid"
+                                    style="height:230px; object-fit:contain;">
+
+                                {% else %}
+
+                                <img src="{% static 'img/w2.jpeg' %}"
+                                    class="img-fluid"
+                                    style="height:230px; object-fit:contain;">
+
+                                {% endif %}
+
+                                <!-- Watch Name -->
+                                <h4 class="watch-title">
+
+                                    {{ w.brand }} {{ w.name }}
+
+                                </h4>
+
+                                <!-- Price -->
+                                <h6 class="mt-2">
+
+                                    <del style="color:gray;">
+
+                                        &#8377; {{ w.original_price }}
+
+                                    </del>
+
+                                    <br>
+
+                                    <span class="fw-bold"
+                                        style="color:#4A0E1F; font-size:20px;">
+
+                                        &#8377;{{ w.price }}
+
+                                    </span>
+
+                                </h6>
+
+                                <!-- Add To Cart -->
+                                <form action="{% url 'addtocart' wid=w.id %}"
+                                    method="post">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                        class="btn theme-btn mt-3 px-4">
+
+                                        Add to Cart
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </a>
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+<!-- HEADING SECTION -->
+<div class="row my-4">
+    <div class="col-sm-12 text-center">
+        <h2 class="fw-bold" style="margin-bottom: 10px; color:#3a0b19;">
+            45+ INTERNATIONAL BRANDS
+        </h2>
+        <p style="font-weight: 500; font-size: 15px; margin: 0;">
+            One trusted destination.
+        </p>
+    </div>
+</div>
+
+<!-- OFFER SECTION -->
+<div class="row justify-content-center my-5">
+
+    <div class="col-md-10">
+        <div class="row align-items-center offer-box">
+
+            <!-- IMAGE SIDE (NO EXTRA PADDING) -->
+            <div class="col-md-6 p-0 text-center">
+                <img src="{% static 'img/w3.jpg' %}" alt="Watch Offer" class="img-fluid offer-img-clean">
+            </div>
+
+            <!-- TEXT SIDE (WITH LEFT MARGIN INSIDE) -->
+            <div class="col-md-6 offer-text-box">
+                <h1 class="offer-title-clean">
+                    UP TO <br>
+                    <span>50% OFF</span>
+                </h1>
+
+                <p class="offer-text-clean mt-3">
+                    Premium watches crafted for timeless elegance.
+                </p>
+
+                <a href="{% url 'category' %}" class="btn offer-btn-clean mt-3">
+                    Shop Now
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- WHY CHOOSE US -->
+<!-- WHY CHOOSE US -->
+<div class="row my-5 text-center">
+
+    <div class="col-sm-3">
+        <div class="why-card p-4">
+            <i class="fa-solid fa-gem why-icon"></i>
+            <h5 class="mt-3 fw-bold">Premium Quality</h5>
+            <p class="text-muted">
+                Crafted with precision using premium materials.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="why-card p-4">
+            <i class="fa-solid fa-rotate why-icon"></i>
+            <h5 class="mt-3 fw-bold">Easy Returns</h5>
+            <p class="text-muted">
+                7-day hassle-free return policy.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="why-card p-4">
+            <i class="fa-solid fa-shield-halved why-icon"></i>
+            <h5 class="mt-3 fw-bold">Secure Payments</h5>
+            <p class="text-muted">
+                100% safe & encrypted transactions.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+        <div class="why-card p-4">
+            <i class="fa-solid fa-truck-fast why-icon"></i>
+            <h5 class="mt-3 fw-bold">Fast Delivery</h5>
+            <p class="text-muted">
+                Reliable shipping across India.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- SUBSCRIPTION SECTION -->
+<div class="row justify-content-center my-5">
+
+    <div class="col-md-10">
+        <div class="row align-items-center subscribe-box">
+
+            <!-- TEXT -->
+            <div class="col-md-6 subscribe-text">
+                <h3 class="subscribe-title">
+                    Stay Updated with ChronoVault
+                </h3>
+                <p class="subscribe-desc mt-2">
+                    Get updates on new arrivals, exclusive offers, and timeless collections.
+                </p>
+            </div>
+
+            <!-- INPUT -->
+            <div class="col-md-6">
+                <form method="POST" action="{% url 'subscribe' %}" class="subscribe-form d-flex">
+                    {% csrf_token %}
+                    <input type="email" name="email" class="form-control subscribe-input"
+                        placeholder="Enter your email address" required>
+                    <button type="submit" class="btn subscribe-btn">
+                        Subscribe
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}

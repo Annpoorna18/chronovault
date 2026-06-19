@@ -1,0 +1,74 @@
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+
+<div class="row">
+  <div class="col-sm-12 mb-4">
+    <h3 style="color:#6b1e2f;font-weight:700;">Add Watch</h3>
+  </div>
+
+  <div class="col-sm-10 mx-auto">
+
+    <div class="card p-4">
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label>Watch Name</label>
+          <input type="text" name="name" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label>Brand</label>
+          <input type="text" name="brand" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label>Category</label>
+          <select name="catid" class="form-control">
+            {% for c in categories %}
+              <option value="{{c.id}}">{{c.name}}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>Description</label>
+          <textarea name="description" class="form-control"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Original Price</label>
+            <input type="number" name="original_price" class="form-control">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Selling Price</label>
+            <input type="number" name="price" class="form-control">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Image</label>
+          <input type="file" name="image" class="form-control">
+        </div>
+
+        <div class="mb-4">
+          <label>Stock</label>
+          <input type="number" name="stock" class="form-control">
+        </div>
+
+        <button class="btn btn-primary w-100">
+          Add Watch
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

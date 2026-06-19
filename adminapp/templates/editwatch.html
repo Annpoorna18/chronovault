@@ -1,0 +1,159 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+
+<style>
+
+  .page-title{
+    font-size:26px;
+    font-weight:700;
+    color:#4A0E1F;
+    margin-bottom:15px;
+  }
+
+  .card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    background:linear-gradient(145deg,#fff,#fff6f8);
+  }
+
+  .form-label{
+    font-weight:600;
+    color:#4A0E1F;
+  }
+
+  .form-control{
+    border-radius:12px;
+    border:1px solid #ead1d7;
+    padding:10px 12px;
+  }
+
+  .form-control:focus{
+    border-color:#4A0E1F;
+    box-shadow:0 0 0 0.15rem rgba(74,14,31,0.15);
+  }
+
+  .btn-success{
+    background:#4A0E1F;
+    border:none;
+    border-radius:12px;
+    padding:10px;
+    font-weight:600;
+  }
+
+  .btn-success:hover{
+    background:#2e0812;
+  }
+
+  img{
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+  }
+
+  .alert{
+    border-radius:12px;
+  }
+
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title">Edit Watch</div>
+    </div>
+</div>
+
+{% if messages %}
+    {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card p-4">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row">
+
+            <!-- Name -->
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Watch Name</label>
+                <input type="text" name="name" class="form-control"
+                       value="{{ watch.name }}" required>
+            </div>
+
+            <!-- Brand -->
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Brand</label>
+                <input type="text" name="brand" class="form-control"
+                       value="{{ watch.brand }}" required>
+            </div>
+
+            <!-- Category -->
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Category</label>
+                <select name="catid" class="form-control" required>
+                    {% for c in categories %}
+                        <option value="{{ c.id }}"
+                            {% if watch.category.id == c.id %}selected{% endif %}>
+                            {{ c.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Stock -->
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Stock</label>
+                <input type="number" name="stock" class="form-control"
+                       value="{{ watch.stock }}" required>
+            </div>
+
+            <!-- Description -->
+            <div class="col-sm-12 mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="4">{{ watch.description }}</textarea>
+            </div>
+
+            <!-- Prices -->
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Original Price</label>
+                <input type="number" name="original_price" class="form-control"
+                       value="{{ watch.original_price }}" required>
+            </div>
+
+            <div class="col-sm-6 mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" name="price" class="form-control"
+                       value="{{ watch.price }}" required>
+            </div>
+
+            <!-- Image -->
+            <div class="col-sm-12 mb-3">
+                <label class="form-label">Current Image</label><br>
+
+                {% if watch.image %}
+                    <img src="{{ watch.image.url }}"
+                         style="width:160px;height:160px;object-fit:contain;border:1px solid #eee;padding:6px;">
+                {% else %}
+                    <p>No image uploaded</p>
+                {% endif %}
+
+                <div class="mt-3">
+                    <label class="form-label">Upload New Image</label>
+                    <input type="file" name="image" class="form-control">
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="col-sm-12 mt-3">
+                <button class="btn btn-success w-100">Update Watch</button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

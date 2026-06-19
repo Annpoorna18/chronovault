@@ -1,0 +1,194 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+
+<style>
+
+    body{
+        background:#fff7f9;
+    }
+
+    /* PAGE TITLE */
+
+    .page-title{
+        color:#4A0E1F;
+        font-weight:700;
+        margin-bottom:20px;
+    }
+
+    /* CARD */
+
+    .addcat-card{
+        border:none;
+        border-radius:24px;
+        background:#ffffff;
+        box-shadow:0 10px 30px rgba(74,14,31,0.08);
+        overflow:hidden;
+        position:relative;
+    }
+
+    .addcat-card::before{
+        content:'';
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:6px;
+        background:linear-gradient(90deg,#4A0E1F,#d98aa2);
+    }
+
+    /* LABEL */
+
+    .form-label{
+        color:#5a1428;
+        font-weight:600;
+        margin-bottom:8px;
+        font-size:14px;
+    }
+
+    /* INPUTS */
+
+    .form-control{
+        border:2px solid #f4d6df;
+        border-radius:14px;
+        padding:14px;
+        font-size:14px;
+        transition:0.3s ease;
+        box-shadow:none !important;
+        background:#fffafb;
+    }
+
+    .form-control:focus{
+        border-color:#8a1538;
+        background:#fff;
+        box-shadow:0 0 0 4px rgba(138,21,56,0.08) !important;
+    }
+
+    textarea.form-control{
+        resize:none;
+        min-height:140px;
+    }
+
+    /* BUTTON */
+
+    .btn-add{
+        background:linear-gradient(90deg,#4A0E1F,#6d1b32);
+        color:#fff;
+        border:none;
+        border-radius:14px;
+        padding:12px 28px;
+        font-weight:600;
+        letter-spacing:0.5px;
+        transition:0.3s ease;
+    }
+
+    .btn-add:hover{
+        background:linear-gradient(90deg,#2f0a12,#4A0E1F);
+        transform:translateY(-2px);
+        box-shadow:0 8px 20px rgba(74,14,31,0.18);
+        color:#fff;
+    }
+
+    /* ICON HEADER */
+
+    .top-icon{
+        width:70px;
+        height:70px;
+        border-radius:50%;
+        background:#ffe5ed;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin:0 auto 20px;
+        color:#8a1538;
+        font-size:28px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+        .addcat-card{
+            padding:25px !important;
+            border-radius:20px;
+        }
+
+        .page-title{
+            font-size:24px;
+        }
+
+    }
+
+</style>
+
+<div class="row">
+
+    <div class="col-sm-12 mb-2">
+        <h2 class="page-title">
+            Add Category
+        </h2>
+    </div>
+
+    <div class="col-lg-7 col-md-9 mx-auto">
+
+        <div class="card addcat-card p-5 mt-3">
+
+            <div class="top-icon">
+                <i class="ti ti-category"></i>
+            </div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <!-- CATEGORY NAME -->
+
+                <div class="mb-4">
+
+                    <label for="catname" class="form-label">
+                        Category Name
+                    </label>
+
+                    <input 
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        id="catname"
+                        placeholder="Enter category name"
+                        required
+                    >
+
+                </div>
+
+                <!-- DESCRIPTION -->
+
+                <div class="mb-4">
+
+                    <label for="desc" class="form-label">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        class="form-control"
+                        id="desc"
+                        placeholder="Write category description..."
+                    ></textarea>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button type="submit" class="btn btn-add">
+                    Add Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+<div class="container my-4">
+
+    <h3>Search results for: <b>{{ query }}</b></h3>
+
+    <div class="row">
+        {% if watches %}
+            {% for w in watches %}
+                <div class="col-sm-3 mb-4">
+                    <a href="{% url 'watch_details' id=w.id %}" class="text-decoration-none text-dark">
+                        <div class="card p-3 text-center">
+                            <img src="{{ w.image.url }}" class="img-fluid" style="height:200px; object-fit:contain;">
+                            <h5 class="mt-2">{{ w.brand }} {{ w.name }}</h5>
+                            <p class="text-success fw-bold">₹{{ w.price }}</p>
+                            <p class="text-muted">{{ w.category.name }}</p>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No watches found.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

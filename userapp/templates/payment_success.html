@@ -1,0 +1,59 @@
+{% extends 'userbase.html' %}
+{% load static %}
+{% block user %}
+
+<style>
+    /* Fade-in animation */
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Success text glow animation */
+    @keyframes glow {
+        0% { text-shadow: 0 0 5px #28a745; }
+        50% { text-shadow: 0 0 15px #28a745; }
+        100% { text-shadow: 0 0 5px #28a745; }
+    }
+
+    .success-box {
+        animation: fadeIn 1s ease-out;
+        text-align: center;
+        padding: 40px 20px;
+        border-radius: 10px;
+    }
+
+    .success-title {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #28a745;
+        animation: glow 2s infinite ease-in-out;
+    }
+
+    .tick {
+        font-size: 70px;
+        color: #28a745;
+        animation: fadeIn 1.5s ease-out;
+    }
+</style>
+
+<div class="row mt-5">
+    <div class="col-sm-12">
+        <div class="success-box">
+            <div class="tick">✔</div>
+            <h3 class="success-title">Payment Successful!</h3>
+        </div>
+    </div>
+</div>
+
+<audio id="successSound" src="{% static 'sounds/success.mp3' %}" preload="auto"></audio>
+
+<script>
+    window.onload = function() {
+        const sound = document.getElementById("successSound");
+        sound.play();
+    }
+</script>
+
+
+{% endblock %}

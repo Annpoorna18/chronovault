@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<div class="row mt-5 mb-5">
+    <div class="col-sm-10 mx-auto">
+        <div class="row p-4 shadow-lg rounded-4"
+             style="background: linear-gradient(145deg,#fff8fa,#fdf2f5); border:1px solid #4A0E1F22;">
+
+            <!-- WATCH IMAGE -->
+            <div class="col-md-6 text-center">
+                {% if watch.image %}
+                <img src="{{ watch.image.url }}"
+                     class="img-fluid rounded-4 shadow"
+                     style="max-height: 430px; border:3px solid #4A0E1F; padding:8px; background:white;">
+                {% else %}
+                <img src="{% static 'img/noimg.jpg' %}"
+                     class="img-fluid rounded-4 shadow"
+                     style="max-height: 430px; border:3px solid #4A0E1F; padding:8px; background:white;">
+                {% endif %}
+            </div>
+
+            <!-- WATCH INFO -->
+            <div class="col-md-6 mt-4 mt-md-0">
+
+                <!-- TITLE -->
+                <h2 class="fw-bold mb-3" style="color:#4A0E1F; font-size:32px;">
+                    {{ watch.brand }} {{ watch.name }}
+                </h2>
+
+                <!-- CATEGORY -->
+                <p style="color:#6d1b32; font-size:16px;">
+                    <b>Category:</b> {{ watch.category.name }}
+                </p>
+
+                <!-- DESCRIPTION -->
+                <div class="mt-4 p-3 rounded-3"
+                     style="background:#fff; border-left:4px solid #6d1b32;">
+                    <p class="mb-1 fw-semibold" style="color:#4A0E1F;">
+                        Description
+                    </p>
+                    <span class="text-muted">
+                        {{ watch.description }}
+                    </span>
+                </div>
+
+                <!-- PRICE -->
+                <div class="mt-4">
+                    <span style="font-size:34px; font-weight:800; color:#6d1b32;">
+                        ₹{{ watch.price }}
+                    </span>
+
+                    <del style="font-size:20px; color:#c45b74; margin-left:10px;">
+                        ₹{{ watch.original_price }}
+                    </del>
+                </div>
+
+                <!-- STOCK STATUS -->
+                <div class="mt-3">
+                    {% if watch.stock > 10 %}
+                        <span class="badge px-3 py-2"
+                              style="background:#d4edda; color:#155724; font-size:14px;">
+                            In Stock ({{watch.stock}} available)
+                        </span>
+
+                    {% elif watch.stock > 0 %}
+                        <span class="badge px-3 py-2"
+                              style="background:#fff3cd; color:#856404; font-size:14px;">
+                            Hurry! Only {{watch.stock}} left
+                        </span>
+
+                    {% else %}
+                        <span class="badge px-3 py-2"
+                              style="background:#f8d7da; color:#721c24; font-size:14px;">
+                            Out of Stock
+                        </span>
+                    {% endif %}
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+
+                    {% if watch.stock > 0 %}
+                    <form action="{% url 'addtocart' wid=watch.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn px-4 py-2"
+                                style="background:#4A0E1F; color:white; border:none; border-radius:12px;">
+                            Add to Cart
+                        </button>
+                    </form>
+                    {% else %}
+                    <button class="btn px-4 py-2"
+                            style="background:#999; color:white; border-radius:12px;" disabled>
+                        Out of Stock
+                    </button>
+                    {% endif %}
+
+                    <form action="{% url 'addtowishlist' wid=watch.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn px-4 py-2"
+                                style="background:#6d1b32; color:white; border:none; border-radius:12px;">
+                            Add to Wishlist
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- DATES -->
+                <div class="mt-4 p-3 rounded-3"
+                     style="background:white; border:1px solid #f3dce3;">
+                    <p class="mb-1 text-muted" style="font-size:14px;">
+                        Added on: {{ watch.created_at|date:"d M, Y" }}
+                    </p>
+
+                    <p class="mb-0 text-muted" style="font-size:14px;">
+                        Last updated: {{ watch.updated_at|date:"d M, Y" }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

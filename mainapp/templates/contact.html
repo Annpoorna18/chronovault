@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    body {
+        background-color: #fffafb;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+        padding: 80px 0;
+    }
+
+    .contact-box {
+        background: linear-gradient(to bottom, #ffffff, #fff4f7);
+        border-radius: 25px;
+        padding: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-heading {
+        color: #4A0E1F;
+        font-weight: 700;
+        font-size: 42px;
+    }
+
+    .contact-subtitle {
+        color: #7a4b57;
+        font-size: 17px;
+    }
+
+    /* FORM */
+    .form-control {
+        border: none;
+        background: #fff;
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control:focus {
+        box-shadow: 0 0 0 0.2rem rgba(74, 14, 31, 0.15);
+        border: none;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    /* BUTTON */
+    .theme-btn {
+        background: #4A0E1F;
+        color: white;
+        border: none;
+        padding: 12px 35px;
+        border-radius: 12px;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+
+    .theme-btn:hover {
+        background: #2d0712;
+        transform: translateY(-2px);
+    }
+
+    /* INFO CARDS */
+    .info-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        height: 100%;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-icon {
+        width: 60px;
+        height: 60px;
+        background: #4A0E1F;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 22px;
+    }
+
+    .info-title {
+        color: #4A0E1F;
+        font-weight: 700;
+    }
+
+    .info-text {
+        color: #666;
+    }
+</style>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <!-- HEADING -->
+            <div class="text-center mb-5">
+
+                <h1 class="contact-heading">
+                    Contact ChronoVault
+                </h1>
+
+                <p class="contact-subtitle mt-3">
+                    Have questions about our luxury watch collections?
+                    We'd love to hear from you.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- LEFT SIDE -->
+                <div class="col-lg-5">
+
+                    <div class="row g-4">
+
+                        <!-- EMAIL -->
+                        <div class="col-12">
+
+                            <div class="info-card">
+
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+
+                                <h5 class="info-title">
+                                    Email Address
+                                </h5>
+
+                                <p class="info-text mb-0">
+                                    annpoorna@gmail.com
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="col-12">
+
+                            <div class="info-card">
+
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+
+                                <h5 class="info-title">
+                                    Phone Number
+                                </h5>
+
+                                <p class="info-text mb-0">
+                                    +91 9876543210
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- LOCATION -->
+                        <div class="col-12">
+
+                            <div class="info-card">
+
+                                <div class="info-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+
+                                <h5 class="info-title">
+                                    Location
+                                </h5>
+
+                                <p class="info-text mb-0">
+                                    Lucknow, Uttar Pradesh, India
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE FORM -->
+                <div class="col-lg-7">
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <!-- NAME -->
+                            <div class="col-md-6 mb-4">
+                                <input type="text" class="form-control" placeholder="Enter Your Name" name="name"
+                                    required>
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="col-md-6 mb-4">
+                                <input type="email" class="form-control" placeholder="Enter Your Email" name="email"
+                                    required>
+                            </div>
+
+                            <!-- CONTACT -->
+                            <div class="col-md-6 mb-4">
+                                <input type="tel" class="form-control" placeholder="Enter Contact Number"
+                                    name="contactno" pattern="[0-9]{10}" maxlength="10" required>
+                            </div>
+
+                        </div>
+
+                        <!-- SUBJECT -->
+                        <div class="mb-4">
+
+                            <input type="text" class="form-control" placeholder="Subject" name="subject" required>
+
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="mb-4">
+
+                            <textarea class="form-control" rows="6" placeholder="Write Your Message..." name="message"
+                                required></textarea>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button type="submit" class="theme-btn">
+
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

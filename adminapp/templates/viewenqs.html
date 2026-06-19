@@ -1,0 +1,276 @@
+```html id="i8m2va"
+{% extends 'adminbase.html' %}
+
+{% block admin %}
+
+<style>
+
+    body{
+        background:#fff7f9;
+    }
+
+    /* PAGE TITLE */
+
+    .page-title{
+        color:#4A0E1F;
+        font-weight:700;
+        margin-bottom:20px;
+    }
+
+    /* CARD */
+
+    .enquiry-card{
+        border:none;
+        border-radius:22px;
+        background:#fff;
+        box-shadow:0 10px 28px rgba(74,14,31,0.08);
+        overflow:hidden;
+    }
+
+    /* TABLE */
+
+    .enquiry-table{
+        margin:0;
+        vertical-align:middle;
+    }
+
+    .enquiry-table thead{
+        background:linear-gradient(90deg,#4A0E1F,#6d1b32);
+    }
+
+    .enquiry-table thead th{
+        color:#fff;
+        border:none;
+        padding:16px;
+        font-size:14px;
+        font-weight:600;
+        white-space:nowrap;
+    }
+
+    .enquiry-table tbody td{
+        padding:18px 16px;
+        border-color:#f4d7df;
+        color:#4b4b4b;
+        font-size:14px;
+        vertical-align:middle;
+    }
+
+    .enquiry-table tbody tr{
+        transition:0.25s ease;
+    }
+
+    .enquiry-table tbody tr:hover{
+        background:#fff0f4;
+        transform:scale(1.002);
+    }
+
+    /* EMAIL STYLE */
+
+    .email-text{
+        color:#8a1538;
+        font-weight:500;
+    }
+
+    /* SUBJECT BADGE */
+
+    .subject-badge{
+        background:#ffe3eb;
+        color:#7b1736;
+        padding:7px 14px;
+        border-radius:30px;
+        font-size:13px;
+        font-weight:600;
+        display:inline-block;
+    }
+
+    /* MESSAGE BOX */
+
+    .message-box{
+        background:#fff7fa;
+        padding:12px;
+        border-radius:14px;
+        color:#666;
+        line-height:1.6;
+        border:1px solid #f5d9e2;
+        min-width:220px;
+    }
+
+    /* DATE */
+
+    .date-text{
+        color:#6d1b32;
+        font-weight:500;
+        white-space:nowrap;
+    }
+
+    /* EMPTY */
+
+    .empty-box{
+        text-align:center;
+        padding:40px;
+        color:#8b5a68;
+        font-weight:500;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media(max-width:768px){
+
+        .enquiry-table thead{
+            display:none;
+        }
+
+        .enquiry-table,
+        .enquiry-table tbody,
+        .enquiry-table tr,
+        .enquiry-table td{
+            display:block;
+            width:100%;
+        }
+
+        .enquiry-table tr{
+            margin-bottom:18px;
+            background:#fff;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:0 6px 18px rgba(0,0,0,0.06);
+            padding:10px;
+        }
+
+        .enquiry-table td{
+            border:none !important;
+            display:flex;
+            flex-direction:column;
+            gap:6px;
+            padding:12px;
+        }
+
+        .enquiry-table td::before{
+            content:attr(data-label);
+            font-weight:700;
+            color:#6d1b32;
+            margin-bottom:4px;
+        }
+
+        .message-box{
+            min-width:100%;
+        }
+
+    }
+
+</style>
+
+<div class="row">
+
+    <div class="col-sm-12 mb-3">
+
+        <h2 class="page-title">
+            Customer Enquiries
+        </h2>
+
+    </div>
+
+    <div class="col-sm-12">
+
+        <div class="card enquiry-card">
+
+            <div class="table-responsive">
+
+                <table class="table enquiry-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Contact No.</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Enquiry Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for e in enqs %}
+
+                        <tr>
+
+                            <td data-label="S.No">
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td data-label="Name">
+                                <strong>{{ e.name }}</strong>
+                            </td>
+
+                            <td data-label="Email">
+
+                                <span class="email-text">
+                                    {{ e.email }}
+                                </span>
+
+                            </td>
+
+                            <td data-label="Contact No.">
+                                {{ e.contactno }}
+                            </td>
+
+                            <td data-label="Subject">
+
+                                <span class="subject-badge">
+                                    {{ e.subject }}
+                                </span>
+
+                            </td>
+
+                            <td data-label="Message">
+
+                                <div class="message-box">
+                                    {{ e.message }}
+                                </div>
+
+                            </td>
+
+                            <td data-label="Enquiry Date">
+
+                                <span class="date-text">
+                                    {{ e.enqdate|date:"d M Y, h:i A" }}
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="empty-box">
+                                    No enquiries found.
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```
