@@ -41,6 +41,14 @@
       background: linear-gradient(180deg, #4A0E1F 0%, #6d1b32 45%, #f3d7df 100%);
       box-shadow: 4px 0 20px rgba(74, 14, 31, 0.08);
       border-right: 1px solid rgba(255, 255, 255, 0.15);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      overflow-y: auto;
+      z-index: 1030;
+      transition: transform 0.3s ease;
     }
 
     .navbar-wrapper {
@@ -115,6 +123,9 @@
       background: white;
       box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
       border-bottom: 1px solid #f3dce3;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
     }
 
     .header-wrapper {
@@ -182,6 +193,11 @@
     .pc-container {
       background: #fff8fa;
       min-height: 100vh;
+      /* Desktop default: push content over so it doesn't sit under the
+         fixed sidebar. On mobile/tablet this is overridden to 0 below,
+         since the sidebar becomes an off-canvas drawer instead. */
+      margin-left: 260px;
+      transition: margin-left 0.3s ease;
     }
 
     .pc-content {
@@ -206,9 +222,89 @@
       font-weight: 700;
     }
 
-    /* ================= MOBILE ================= */
+    /* ================= MOBILE MENU BACKDROP ================= */
 
-    @media(max-width:768px) {
+    .mob-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1025;
+    }
+
+    /* ================= RESPONSIVE: TABLET & MOBILE ================= */
+    /* Below 992px the sidebar is hidden off-screen by default (this is
+       exactly why it "wasn't showing" on your phone) and slides in as
+       a drawer only when the hamburger button is tapped. The JS at the
+       bottom of this file drives that toggle itself, so it doesn't
+       depend on the theme's own pcoded.js working correctly. */
+
+    @media (max-width: 991.98px) {
+
+      .pc-sidebar {
+        border-right: none;
+        box-shadow: 6px 0 24px rgba(74, 14, 31, 0.25);
+        width: 260px;
+        max-width: 80vw;
+        transform: translateX(-100%);
+      }
+
+      body.mob-sidebar-open .pc-sidebar {
+        transform: translateX(0);
+      }
+
+      body.mob-sidebar-open .mob-sidebar-backdrop {
+        display: block;
+      }
+
+      .pc-container {
+        margin-left: 0;
+      }
+
+      .header-wrapper {
+        padding: 10px 15px;
+      }
+    }
+
+    /* ================= MOBILE MENU BUTTON (forced visible) ================= */
+    /* Some theme CSS hides .pc-h-item / .pc-sidebar-collapse below a
+       certain width, which is why the hamburger icon disappeared on
+       phones and there was nothing left to tap to open the sidebar.
+       These rules force it to always show, and draw the three bars
+       with plain CSS so it works even if the icon font fails to load. */
+
+    #sidebar-hide {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #fff1f5;
+    }
+
+    li.pc-sidebar-collapse {
+      display: inline-flex !important;
+    }
+
+    #sidebar-hide i {
+      display: none;
+    }
+
+    #sidebar-hide {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    #sidebar-hide span.bar {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #4A0E1F;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
 
       .pc-content {
         padding: 15px;
@@ -216,6 +312,32 @@
 
       .header-search input {
         width: 180px;
+      }
+
+      .pc-sidebar {
+        width: 240px;
+        max-width: 85vw;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .header-search {
+        display: none !important;
+      }
+
+      .m-header {
+        padding: 16px 16px 8px;
+      }
+
+      .b-brand {
+        font-size: 22px;
+      }
+
+      .pc-sidebar .pc-link {
+        margin: 4px 8px;
+        padding: 10px 14px;
       }
 
     }
@@ -231,6 +353,9 @@
       <div class="loader-fill"></div>
     </div>
   </div>
+
+  <!-- MOBILE SIDEBAR BACKDROP (tap to close) -->
+  <div class="mob-sidebar-backdrop" id="mob-sidebar-backdrop"></div>
 
   <!-- SIDEBAR -->
   <nav class="pc-sidebar">
@@ -410,6 +535,10 @@
 
               <i class="ti ti-menu-2"></i>
 
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+
             </a>
 
           </li>
@@ -587,6 +716,49 @@
   <script src="{% static 'admin/assets/js/pcoded.js' %}"></script>
 
   <script src="{% static 'admin/assets/js/plugins/feather.min.js' %}"></script>
+
+  <!-- MOBILE SIDEBAR TOGGLE (self-contained, doesn't depend on pcoded.js) -->
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-hide');
+      var backdrop = document.getElementById('mob-sidebar-backdrop');
+
+      function closeMenu() {
+        document.body.classList.remove('mob-sidebar-open');
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (window.innerWidth <= 991) {
+            document.body.classList.toggle('mob-sidebar-open');
+          }
+        });
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', closeMenu);
+      }
+
+      // Close the drawer automatically if the viewport is resized back
+      // up to desktop width while it's open.
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 991) {
+          closeMenu();
+        }
+      });
+
+      // Close the drawer after tapping a sidebar link on mobile, so it
+      // doesn't stay open over the next page.
+      document.querySelectorAll('.pc-sidebar .pc-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth <= 991) {
+            closeMenu();
+          }
+        });
+      });
+    })();
+  </script>
 
   <!-- SWEET ALERT -->
   {% if messages %}

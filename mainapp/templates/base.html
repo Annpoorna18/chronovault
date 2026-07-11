@@ -47,6 +47,34 @@
         footer a:hover {
             color: #d4b08c !important;
         }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Logo scales down instead of forcing fixed 200px width */
+        .header-logo {
+            height: 60px;
+            width: auto;
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .header-logo {
+                height: 75px;
+            }
+        }
+
+        /* Marquee text shouldn't force horizontal scroll on tiny screens */
+        marquee {
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 576px) {
+            marquee {
+                font-size: 1rem;
+            }
+        }
     </style>
 
 </head>
@@ -65,51 +93,36 @@
         </div>
 
         <!-- Header -->
-        <div class="row bg-light align-items-center py-0 px-2" style="height:70px;">
+        <div class="row bg-light align-items-center py-2 px-2 g-2">
 
             <!-- Logo -->
-            <div class="col-lg-4 col-md-12 text-center text-lg-start">
+            <div class="col-6 col-md-4 text-start">
+                <img src="{% static 'img/cv.png' %}" class="header-logo">
+            </div>
 
-                <img src="{% static 'img/cv.png' %}" style="height:75px; width:200px;">
+            <!-- Icons (moved up next to logo on mobile) -->
+            <div class="col-6 col-md-3 order-md-3 d-flex justify-content-end justify-content-md-center">
+
+                <a href="{% url 'wishlist' %}" class="mx-2" style="color:#4A0E1F;">
+                    <i class="fa-solid fa-heart fs-5"></i>
+                </a>
+
+                <a href="{% url 'viewcart' %}" class="mx-2" style="color:#4A0E1F;">
+                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+                </a>
+
+                <a href="{% url 'userdash' %}" class="mx-2" style="color:#4A0E1F;">
+                    <i class="fa-solid fa-user fs-5"></i>
+                </a>
 
             </div>
 
-            <!-- Search -->
-            <div class="col-lg-5 col-md-8">
-
+            <!-- Search (full width on its own row on mobile) -->
+            <div class="col-12 col-md-5 order-md-2">
                 <form method="GET" action="{% url 'search' %}">
-
                     <input type="text" class="form-control form-control-sm" name="q" placeholder="Search here..."
                         required>
-
                 </form>
-
-            </div>
-
-            <!-- Icons -->
-            <div class="col-lg-3 col-md-4 d-flex justify-content-center">
-
-                <!-- Wishlist -->
-                <a href="{% url 'wishlist' %}" class="mx-2" style="color:#4A0E1F;">
-
-                    <i class="fa-solid fa-heart fs-5"></i>
-
-                </a>
-
-                <!-- Cart -->
-                <a href="{% url 'viewcart' %}" class="mx-2" style="color:#4A0E1F;">
-
-                    <i class="fa-solid fa-cart-shopping fs-5"></i>
-
-                </a>
-
-                <!-- User -->
-                <a href="{% url 'userdash' %}" class="mx-2" style="color:#4A0E1F;">
-
-                    <i class="fa-solid fa-user fs-5"></i>
-
-                </a>
-
             </div>
 
         </div>
@@ -296,7 +309,7 @@
                 <div class="text-center mt-4 pt-3" style="border-top:1px solid rgba(255,255,255,0.2);">
 
                     Created by
-                    <a href="https://www.linkedin.com/" class="text-white fw-bold">
+                    <a href="https://www.linkedin.com/in/annpoorna-singh-b0161331a/" class="text-white fw-bold">
 
                         Annpoorna Singh
 
